@@ -40,8 +40,8 @@ pyenv local 3.11.9   # sets .python-version in project root
 ### 2. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/YOUR_REPO.git trading-system
-cd trading-system
+git clone https://github.com/paul-kimani/REGIME-DETECTING-ML.git
+cd REGIME-DETECTING-ML/trading-system
 ```
 
 ### 3. Create a virtual environment

@@ -38,8 +38,8 @@ See **[SETUP_WINDOWS.md](SETUP_WINDOWS.md)** for the full guide.
 
 ```cmd
 :: 1. Clone and set up
-git clone https://github.com/YOUR_USERNAME/YOUR_REPO.git trading-system
-cd trading-system
+git clone https://github.com/paul-kimani/REGIME-DETECTING-ML.git
+cd REGIME-DETECTING-ML\trading-system
 python -m venv .venv && .venv\Scripts\activate
 pip install -r requirements.txt
 

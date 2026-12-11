@@ -47,8 +47,8 @@ Docker Desktop
 ### 1. Clone the repository
 
 ```cmd
-git clone https://github.com/YOUR_USERNAME/YOUR_REPO.git trading-system
-cd trading-system
+git clone https://github.com/paul-kimani/REGIME-DETECTING-ML.git
+cd REGIME-DETECTING-ML\trading-system
 ```
 
 ### 2. Create a virtual environment
