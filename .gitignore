@@ -1,0 +1,12 @@
+# macOS
+.DS_Store
+
+# Logs
+logs/
+*.log
+
+# .NET build output
+bin/
+obj/
+*.algo
+cbot/*/cAlgo/
