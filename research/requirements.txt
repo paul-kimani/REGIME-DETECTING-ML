@@ -1,0 +1,26 @@
+# Research side: train the HMM, export it for the cBot, and backtest in Python.
+# Install from the research/ folder:
+#   pip install -r requirements.txt
+
+# Data and maths
+numpy==1.26.4
+pandas==2.2.2
+scipy==1.13.1
+scikit-learn==1.5.0
+
+# Models
+hmmlearn==0.3.2
+xgboost==2.0.3        # hybrid research mode only
+optuna==3.6.1         # XGBoost tuning, research only
+
+# Indicators
+pandas-ta==0.3.14b0
+
+# Reports and config
+matplotlib==3.9.0
+joblib==1.4.2
+pyyaml==6.0.1
+python-dotenv==1.0.1
+
+# Tests
+pytest==8.2.2

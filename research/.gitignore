@@ -1,0 +1,44 @@
+# Environment
+.env
+*.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+*.egg
+.venv/
+venv/
+env/
+
+# Pickled research models (the cBot's JSON goes in the repo-root models/)
+/models/
+
+# Bar exports from cTrader (can be large)
+/data/
+
+# Logs
+logs/
+*.log
+
+# Reports
+reports/
+
+# MacOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Test coverage
+.coverage
+htmlcov/
+.pytest_cache/
