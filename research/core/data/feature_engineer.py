@@ -72,8 +72,9 @@ class FeatureEngineer:
         df["atr_ratio"] = atr_14 / df["atr_50_mean"]
 
         bb_df = ta.bbands(close, length=20, std=2)
-        df["bb_upper"] = bb_df["BBU_20_2.0"]
-        df["bb_lower"] = bb_df["BBL_20_2.0"]
+        # pandas-ta 0.3 names these BBU_20_2.0; 0.4 adds a suffix, so match by prefix.
+        df["bb_upper"] = bb_df[next(c for c in bb_df.columns if c.startswith("BBU_"))]
+        df["bb_lower"] = bb_df[next(c for c in bb_df.columns if c.startswith("BBL_"))]
         df["bb_width"] = df["bb_upper"] - df["bb_lower"]
         bb_range = df["bb_upper"] - df["bb_lower"]
         df["bb_position"] = (close - df["bb_lower"]) / bb_range.replace(0, np.nan)

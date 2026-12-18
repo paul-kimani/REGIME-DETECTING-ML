@@ -21,7 +21,7 @@ namespace cAlgo.Robots
     /// Size = base risk x volatility scalar x circuit breaker x alignment x regime age,
     /// clipped to [min, max] risk.
     /// </summary>
-    [Robot(TimeZone = TimeZones.UTC, AccessRights = AccessRights.FileSystem)]
+    [Robot(TimeZone = TimeZones.UTC, AccessRights = AccessRights.FullAccess)]
     public class RegimeBot : Robot
     {
         [Parameter("Model folder (blank = Documents/RegimeBot)", DefaultValue = "", Group = "Model")]
@@ -260,11 +260,11 @@ namespace cAlgo.Robots
             if (limitValid)
             {
                 double slPips = Math.Abs(sig.Entry - sig.Stop) / Symbol.PipSize;
-                double tpPips = Math.Abs(sig.Tp2 - sig.Entry) / Symbol.PipSize;
                 double volume = Volume(riskAmount, slPips);
                 if (volume <= 0) return;
                 var expiry = Server.Time.AddMinutes(15 * sig.ExpiryBars);
-                var r = PlaceLimitOrder(sig.Direction, SymbolName, volume, sig.Entry, BotLabel, slPips, tpPips, expiry, comment);
+                var r = PlaceLimitOrder(sig.Direction, SymbolName, volume, sig.Entry, BotLabel,
+                    sig.Stop, sig.Tp2, ProtectionType.Absolute, expiry, comment);
                 if (!r.IsSuccessful) Print($"Limit order failed: {r.Error}");
                 return;
             }

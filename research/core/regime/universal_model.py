@@ -256,7 +256,7 @@ class UniversalModel:
         if "XAUUSD" in asset_data and "XAGUSD" in asset_data:
             gold_close   = asset_data["XAUUSD"]["close"].reindex(ref_index)
             silver_close = asset_data["XAGUSD"]["close"].reindex(ref_index)
-            gold_silver_ratio     = (gold_close / silver_close.replace(0, np.nan)).fillna(method="ffill")
+            gold_silver_ratio     = (gold_close / silver_close.replace(0, np.nan)).ffill()
             gold_silver_ratio_mom = gold_silver_ratio.pct_change(10).fillna(0.0)
         else:
             gold_silver_ratio     = pd.Series(0.0, index=ref_index)

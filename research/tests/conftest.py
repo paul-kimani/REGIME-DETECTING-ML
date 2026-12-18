@@ -104,7 +104,7 @@ def sample_features(sample_ohlcv_data: pd.DataFrame) -> pd.DataFrame:
     # Misc
     feat["atr_50_mean"] = feat["atr_50_mean"].fillna(0.001)
 
-    return feat.fillna(method="ffill").fillna(0.0)
+    return feat.ffill().fillna(0.0)
 
 
 # ---------------------------------------------------------------------------

@@ -44,7 +44,7 @@ namespace cAlgo.Robots
             _f = features;
             _rsi7 = ind.RelativeStrengthIndex(m15.ClosePrices, 7);
             _stoch = ind.StochasticOscillator(m15, 14, 3, 3, MovingAverageType.Simple);
-            _cci = ind.CommodityChannelIndex(m15, 14);
+            _cci = ind.CommodityChannelIndex(m15.TypicalPrices, 14);
             _dms = ind.DirectionalMovementSystem(m15, 14);
             _macd = ind.MacdHistogram(m15.ClosePrices, 26, 12, 9);
             _bb = ind.BollingerBands(m15.ClosePrices, 20, 2, MovingAverageType.Simple);

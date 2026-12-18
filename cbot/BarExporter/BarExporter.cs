@@ -12,7 +12,7 @@ namespace cAlgo.Robots
     /// timestamp,open,high,low,close,volume (UTC, tick volume).
     /// Copy the files into research/data/ and run research/export_model.py.
     /// </summary>
-    [Robot(TimeZone = TimeZones.UTC, AccessRights = AccessRights.FileSystem)]
+    [Robot(TimeZone = TimeZones.UTC, AccessRights = AccessRights.FullAccess)]
     public class BarExporter : Robot
     {
         [Parameter("From (yyyy-MM-dd)", DefaultValue = "2020-01-01")]
@@ -64,7 +64,7 @@ namespace cAlgo.Robots
             }
 
             string path = Path.Combine(folder, $"{SymbolName}_{name}.csv");
-            File.WriteAllText(path, sb.ToString());
+            System.IO.File.WriteAllText(path, sb.ToString());
             string first = rows > 0 ? bars.OpenTimes[Math.Max(0, bars.Count - 1 - rows)].ToString("yyyy-MM-dd") : "none";
             Print($"{name}: wrote {rows} bars from {first} to {path}");
         }

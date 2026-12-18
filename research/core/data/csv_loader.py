@@ -21,7 +21,7 @@ _REQUIRED_COLS = ["timestamp", "open", "high", "low", "close", "volume"]
 
 def csv_path(symbol: str, timeframe: str, data_dir: Optional[Path] = None) -> Path:
     """Return the expected CSV path for *symbol* and *timeframe*."""
-    return (data_dir or DATA_DIR) / f"{symbol.upper()}_{timeframe.upper()}.csv"
+    return Path(data_dir or DATA_DIR) / f"{symbol.upper()}_{timeframe.upper()}.csv"
 
 
 def load_bars(

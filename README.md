@@ -27,7 +27,9 @@ models/     {SYMBOL}.json, the trained HMM the cBot loads
    regime labels, and the persistence and alignment settings.
 3. **Run the cBot.** Copy the JSON to `Documents/RegimeBot/` (or set the
    bot's *Model folder*), build `cbot/RegimeBot` in cTrader, and start it on
-   the same symbol. It asks for file-system access to read the model.
+   the same symbol. cTrader asks you to grant it full access, because on .NET 6
+   that is the only access level that lets a cBot read files outside its own
+   sandbox (BarExporter asks for the same to write its CSVs).
 
 ## What the cBot does on each closed M15 bar
 
